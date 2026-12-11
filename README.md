@@ -36,20 +36,74 @@ Diff = A ⊕ B ⊕ Bin
 
 Borrow out = A'Bin + A'B + BBin
 
-**Truthtable**
-
 **Procedure**
 
-Write the detailed procedure here
+1. Open Quartus Prime and create a new project.
+2. Create a new Verilog HDL file and enter the Full Adder and Full Subtractor programs.
+3. Save the Verilog files with suitable names.
+4. Compile the programs and check for errors.
+5. Create a testbench and apply all possible input combinations.
+6. Run the simulation and observe the output waveforms.
+7. Verify the outputs with the truth tables of the Full Adder and Full Subtractor.
+
+**Truth Table:**
+
+FULL ADDER
+| A | B | Cin | Sum | Carry |
+|---|---|-----|-----|------|
+| 0 | 0 |  0  |  0  |  0   |
+| 0 | 0 |  1  |  1  |  0   |
+| 0 | 1 |  0  |  1  |  0   |
+| 0 | 1 |  1  |  0  |  1   |
+| 1 | 0 |  0  |  1  |  0   |
+| 1 | 0 |  1  |  0  |  1   |
+| 1 | 1 |  0  |  0  |  1   |
+| 1 | 1 |  1  |  1  |  1   |
+
+
+FULL SUBTRACTOR 
+
+| A | B | Bin | Difference | Bo |
+|---|---|-----|------------|------|
+| 0 | 0 |  0  |     0      |  0   |
+| 0 | 0 |  1  |     1      |  1   |
+| 0 | 1 |  0  |     1      |  1   |
+| 0 | 1 |  1  |     0      |  1   |
+| 1 | 0 |  0  |     1      |  0   |
+| 1 | 0 |  1  |     0      |  0   |
+| 1 | 1 |  0  |     0      |  0   |
+| 1 | 1 |  1  |     1      |  1   |
+
 
 **Program:**
 
-/* Program to design a half subtractor and full subtractor circuit and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+Program to design a half subtractor and full subtractor circuit and verify its truth table in quartus using Verilog programming. 
+
+Developed by: Lakshmi pavithra M
+
+RegisterNumber:212225220055
+
+```
+module exp4(a,b,cin,sum,carry,BO,DIFF);
+input a,b,cin;
+output sum,carry,BO,DIFF;
+assign sum   = a ^ b ^ cin;
+assign carry = (a & b) | (b & cin) | (a & cin);
+assign DIFF = a ^ b ^ cin;
+assign BO   = (~a & b) | (~a & cin) | (b & cin);
+endmodule
+```
 
 **RTL Schematic**
 
+<img width="1005" height="665" alt="Screenshot 2026-12-11 082340" src="https://github.com/user-attachments/assets/65696309-196c-41f0-9c80-dd297168388d" />
+
+
 **Output Timing Waveform**
+
+<img width="1337" height="681" alt="Screenshot 2026-12-11 082530" src="https://github.com/user-attachments/assets/6532d9eb-9ee5-48c2-91a4-73f8b9b5d16d" />
+
+
 
 **Result:**
 
